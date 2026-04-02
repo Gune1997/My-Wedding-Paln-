@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nirmal & Ishanthika Wedding Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --wedding-gold: #D4AF37;
+            --wedding-pink: #f8d7da;
+            --wedding-blush: #FFF0F5;
+            --dark-gold: #996515;
+            --liquor-bg: #f0f7ff;
+            --nirmal-color: #2c7da0;
+            --ishanthika-color: #e9c46a;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fcfcfc;
+            color: #333;
+        }
+
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            padding: 48px 0 0;
+            box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+            background: white;
+        }
+
+        @media (max-width: 991.98px) {
+            .sidebar {
+                position: static;
+                height: auto;
+                padding-top: 0;
+            }
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #555;
+            padding: 12px 20px;
+        }
+
+        .nav-link.active {
+            color: var(--dark-gold);
+            background-color: var(--wedding-blush);
+        }
+
+        .nav-link:hover {
+            color: var(--wedding-gold);
+        }
+
+        /* Dashboard Cards */
+        .stat-card {
+            border: none;
+            border-left: 5px solid var(--wedding-gold);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .nirmal-card {
+            border-left-color: var(--nirmal-color);
+        }
+
+        .ishanthika-card {
+            border-left-color: var(--ishanthika-color);
+        }
+
+        /* Tables & UI */
+        .table-responsive {
+            border-radius: 10px;
+            background: white;
+            padding: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .btn-wedding {
+            background-color: var(--wedding-gold);
+            color: white;
+            border: none;
+        }
+
+        .btn-wedding:hover {
+            background-color: var(--dark-gold);
+            color: white;
+        }
+
+        .btn-nirmal {
+            background-color: var(--nirmal-color);
+            color: white;
+        }
+
+        .btn-ishanthika {
+            background-color: var(--ishanthika-color);
+            color: #333;
+        }
+
+        .vip-row {
+            background-color: #fff9e6 !important;
+        }
+
+        .overdue {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        /* Liquor Box Styling */
+        .liquor-box {
+            background-color: var(--liquor-bg);
+            border: 1.5px dashed #0d6efd !important;
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        /* Chart container */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        /* Timeline UI */
+        .timeline-item {
+            padding: 20px;
+            border-left: 2px solid var(--wedding-gold);
+            position: relative;
+            background: #fff;
+            margin-bottom: 10px;
+            margin-left: 20px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: var(--wedding-gold);
+            border-radius: 50%;
+            left: -9px;
+            top: 24px;
+        }
+
+        /* Countdown Timer */
+        .countdown-container {
+            background: linear-gradient(135deg, var(--wedding-gold) 0%, var(--dark-gold) 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .countdown-number {
+            font-size: 2rem;
+            font-weight: bold;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .countdown-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Guest Side Tags */
+        .guest-side-nirmal {
+            border-left: 4px solid var(--nirmal-color);
+        }
+
+        .guest-side-ishanthika {
+            border-left: 4px solid var(--ishanthika-color);
+        }
+
+        /* Backup Panel */
+        .backup-panel {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+            <i class="bi bi-heart-fill text-danger"></i> Nirmal <i class="bi bi-suit-heart-fill text-danger"></i> Ishanthika
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+</nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block sidebar collapse bg-white">
+            <div class="position-sticky pt-3">
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#dashboard"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#guests"><i class="bi bi-people me-2"></i> Guests</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#budget"><i class="bi bi-wallet2 me-2"></i> Budget</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#liquor"><i class="bi bi-cup-straw me-2"></i> Liquor</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tasks"><i class="bi bi-check2-square me-2"></i> Tasks</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#vendors"><i class="bi bi-shop me-2"></i> Vendors</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#timeline"><i class="bi bi-calendar-event me-2"></i> Timeline</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#backup"><i class="bi bi-database me-2"></i> Backup</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            <div class="tab-content">
+                
+                <div class="tab-pane fade show active" id="dashboard">
+                    <div class="d-flex justify-content-between align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h2>Wedding Overview</h2>
+                        <div class="text-muted" id="currentDate"></div>
+                    </div>
+                    
+                    <!-- Countdown Timer -->
+                    <div class="countdown-container">
+                        <div class="text-center">
+                            <h5 class="mb-3"><i class="bi bi-calendar-heart"></i> Days Until The Big Day</h5>
+                            <div class="row">
+                                <div class="col-3">
+                                    <div class="countdown-number" id="days">0</div>
+                                    <div class="countdown-label">Days</div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="countdown-number" id="hours">0</div>
+                                    <div class="countdown-label">Hours</div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="countdown-number" id="minutes">0</div>
+                                    <div class="countdown-label">Minutes</div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="countdown-number" id="seconds">0</div>
+                                    <div class="countdown-label">Seconds</div>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <input type="date" id="weddingDate" class="form-control d-inline-block w-auto" value="2026-12-31">
+                                <button class="btn btn-light btn-sm" onclick="updateWeddingDate()">Set Date</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-6 col-md-4 col-lg-2"><div class="card stat-card shadow-sm h-100 p-3"><small class="text-muted fw-bold">Total Guests</small><h3 id="dash-total-guests">0</h3></div></div>
+                        <div class="col-6 col-md-4 col-lg-2"><div class="card stat-card shadow-sm h-100 p-3" style="border-left-color: #28a745;"><small class="text-muted fw-bold">Confirmed</small><h3 id="dash-confirmed-guests">0</h3></div></div>
+                        <div class="col-6 col-md-4 col-lg-2"><div class="card stat-card nirmal-card shadow-sm h-100 p-3"><small class="text-muted fw-bold">👨 Nirmal's Guests</small><h3 id="dash-nirmal-guests">0</h3></div></div>
+                        <div class="col-6 col-md-4 col-lg-2"><div class="card stat-card ishanthika-card shadow-sm h-100 p-3"><small class="text-muted fw-bold">👩 Ishanthika's Guests</small><h3 id="dash-ishanthika-guests">0</h3></div></div>
+                        <div class="col-6 col-md-4 col-lg-2"><div class="card stat-card nirmal-card shadow-sm h-100 p-3"><small class="text-muted fw-bold">🍺 Nirmal's Liquor</small><h3 id="dash-nirmal-liquor">0</h3></div></div>
+                        <div class="col-6 col-md-4 col-lg-2"><div class="card stat-card ishanthika-card shadow-sm h-100 p-3"><small class="text-muted fw-bold">🍺 Ishanthika's Liquor</small><h3 id="dash-ishanthika-liquor">0</h3></div></div>
+                        <div class="col-6 col-md-4 col-lg-2"><div class="card stat-card shadow-sm h-100 p-3" style="border-left-color: #ffc107;"><small class="text-muted fw-bold">Liquor Items</small><h3 id="dash-total-liquor">0</h3></div></div>
+                        <div class="col-6 col-md-4 col-lg-2"><div class="card stat-card shadow-sm h-100 p-3" style="border-left-color: #17a2b8;"><small class="text-muted fw-bold">Total Cost</small><h4 id="dash-total-budget">0</h4></div></div>
+                        <div class="col-6 col-md-4 col-lg-2"><div class="card stat-card shadow-sm h-100 p-3" style="border-left-color: #6f42c1;"><small class="text-muted fw-bold">Paid</small><h4 id="dash-total-paid">0</h4></div></div>
+                        <div class="col-6 col-md-4 col-lg-2"><div class="card stat-card shadow-sm h-100 p-3" style="border-left-color: #dc3545;"><small class="text-muted fw-bold">Balance</small><h4 id="dash-total-balance">0</h4></div></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-7 mb-4"><div class="card shadow-sm p-4 h-100"><h5>Spending Breakdown</h5><div class="chart-container"><canvas id="budgetPieChart"></canvas></div></div></div>
+                        <div class="col-md-5 mb-4"><div class="card shadow-sm p-4 h-100"><h5>Payment Status</h5><div class="chart-container"><canvas id="budgetBarChart"></canvas></div></div></div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="guests">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2>Guest Management</h2>
+                        <button class="btn btn-wedding" data-bs-toggle="modal" data-bs-target="#guestModal" onclick="prepareNewGuest()">
+                            <i class="bi bi-plus-lg"></i> Add Guest
+                        </button>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4 mb-2"><input type="text" id="guestSearch" class="form-control" placeholder="Search guests..." onkeyup="filterGuestList()"></div>
+                        <div class="col-md-8 mb-2 text-md-end">
+                            <div class="btn-group">
+                                <button class="btn btn-outline-secondary" onclick="filterGuests('all')">All</button>
+                                <button class="btn btn-outline-secondary" onclick="filterGuests('confirmed')">Confirmed</button>
+                                <button class="btn btn-outline-secondary" onclick="filterGuests('pending')">Pending</button>
+                                <button class="btn btn-outline-secondary" onclick="filterGuests('nirmal')">Nirmal's Side</button>
+                                <button class="btn btn-outline-secondary" onclick="filterGuests('ishanthika')">Ishanthika's Side</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr><th>Name</th><th>Side</th><th>Family/Group</th><th>Phone</th><th>Status</th><th>Count</th><th>Liquor</th><th>Actions</th>
+                            </tr></thead>
+                            <tbody id="guestList"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="budget">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2>Budget Tracker</h2>
+                        <button class="btn btn-wedding" data-bs-toggle="modal" data-bs-target="#budgetModal" onclick="prepareNewBudget()">
+                            <i class="bi bi-plus-lg"></i> Add Expense
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light"><tr><th>Category</th><th>Estimated</th><th>Actual</th><th>Paid</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody id="budgetList"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="liquor"><div class="d-flex justify-content-between align-items-center mb-4"><h2>Liquor Inventory</h2><button class="btn btn-wedding" data-bs-toggle="modal" data-bs-target="#liquorModal" onclick="prepareNewLiquor()">+ Add Item</button></div><div class="row" id="liquorList"></div></div>
+                <div class="tab-pane fade" id="tasks"><div class="d-flex justify-content-between align-items-center mb-4"><h2>Tasks</h2><button class="btn btn-wedding" data-bs-toggle="modal" data-bs-target="#taskModal" onclick="prepareNewTask()">+ New Task</button></div><div id="taskList" class="list-group"></div></div>
+                <div class="tab-pane fade" id="vendors"><div class="d-flex justify-content-between align-items-center mb-4"><h2>Vendors</h2><button class="btn btn-wedding" data-bs-toggle="modal" data-bs-target="#vendorModal" onclick="prepareNewVendor()">+ Add Vendor</button></div><div class="row" id="vendorList"></div></div>
+                <div class="tab-pane fade" id="timeline"><div class="d-flex justify-content-between align-items-center mb-4"><h2>Timeline</h2><button class="btn btn-wedding" data-bs-toggle="modal" data-bs-target="#timelineModal" onclick="prepareNewTimeline()">+ Add Event</button></div><div id="timelineList"></div></div>
+                
+                <!-- Backup Tab -->
+                <div class="tab-pane fade" id="backup">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2>Data Backup & Restore</h2>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card shadow-sm p-4 mb-4">
+                                <h5><i class="bi bi-download"></i> Export Data</h5>
+                                <p>Download all wedding data as a JSON file for safekeeping.</p>
+                                <button class="btn btn-wedding" onclick="exportData()">
+                                    <i class="bi bi-filetype-json"></i> Export to JSON
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card shadow-sm p-4 mb-4">
+                                <h5><i class="bi bi-upload"></i> Import Data</h5>
+                                <p>Restore data from a previously exported JSON file.</p>
+                                <input type="file" id="importFile" accept=".json" class="form-control mb-3">
+                                <button class="btn btn-warning" onclick="importData()">
+                                    <i class="bi bi-arrow-repeat"></i> Restore from Backup
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="card shadow-sm p-4">
+                                <h5><i class="bi bi-info-circle"></i> Auto-Save Information</h5>
+                                <p>All data is automatically saved to your browser's local storage. Use the Export feature to create a permanent backup on your device.</p>
+                                <div class="alert alert-info">
+                                    <strong>Last Backup:</strong> <span id="lastBackupTime">Not yet exported</span>
+                                </div>
+                                <button class="btn btn-danger" onclick="clearAllData()" onclick="return confirm('Are you sure? This will delete ALL data!')">
+                                    <i class="bi bi-trash"></i> Clear All Data (Reset)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Modals (same as before) -->
+<div class="modal fade" id="guestModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header"><h5>Add/Edit Guest</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body">
+                <form id="guestForm">
+                    <input type="hidden" id="guestId">
+                    <div class="mb-3"><label class="form-label">Full Name</label><input type="text" id="guestName" class="form-control" placeholder="Enter guest name" required></div>
+                    <div class="mb-3">
+                        <label class="form-label">Side</label>
+                        <select id="guestSide" class="form-select" required>
+                            <option value="Nirmal">Nirmal's Side</option>
+                            <option value="Ishanthika">Ishanthika's Side</option>
+                        </select>
+                    </div>
+                    <div class="mb-3"><label class="form-label">Family / Group</label><input type="text" id="guestGroup" class="form-control" placeholder="e.g. Silva Family"></div>
+                    <div class="mb-3"><label class="form-label">Phone</label><input type="text" id="guestPhone" class="form-control" placeholder="Phone number"></div>
+                    <div class="row">
+                        <div class="col-6 mb-3"><label class="form-label">People Count</label><input type="number" id="guestCount" class="form-control" value="1" min="1"></div>
+                        <div class="col-6 mb-3"><label class="form-label">VIP?</label><select id="guestVIP" class="form-select"><option value="No">No</option><option value="Yes">Yes</option></select></div>
+                    </div>
+                    <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="guestConfirmed"><label class="form-check-label">Confirmed Attendance</label></div>
+                    
+                    <div class="liquor-box mb-4">
+                        <label class="fw-bold text-primary mb-2">Liquor Consumption 🍺</label>
+                        <div class="d-flex align-items-center">
+                            <input type="number" id="guestLiquorCount" class="form-control me-2" value="0" min="0" style="width: 80px;">
+                            <span>member(s) will take liquor</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-wedding w-100 py-2">Save Guest</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Other Modals (budget, liquor, task, vendor, timeline) remain the same -->
+<div class="modal fade" id="budgetModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5>Expense Detail</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><form id="budgetForm"><input type="hidden" id="budgetId"><div class="mb-3"><label>Category</label><input type="text" id="budgetCategory" class="form-control" placeholder="e.g. Hotel, Flowers" required></div><div class="row"><div class="col-6 mb-3"><label>Estimated</label><input type="number" id="budgetEst" class="form-control" value="0"></div><div class="col-6 mb-3"><label>Actual</label><input type="number" id="budgetActual" class="form-control" value="0"></div></div><div class="mb-3"><label>Paid Amount</label><input type="number" id="budgetPaid" class="form-control" value="0"></div><button type="submit" class="btn btn-wedding w-100">Save Expense</button></form></div></div></div></div>
+
+<div class="modal fade" id="liquorModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5>Liquor</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><form id="liquorForm"><input type="hidden" id="liquorId"><div class="mb-3"><label>Name</label><input type="text" id="liquorName" class="form-control" required></div><div class="mb-3"><label>Qty</label><input type="number" id="liquorQty" class="form-control" value="1"></div><button type="submit" class="btn btn-wedding w-100">Save</button></form></div></div></div></div>
+
+<div class="modal fade" id="taskModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5>Task</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><form id="taskForm"><input type="hidden" id="taskId"><div class="mb-3"><label>Task Name</label><input type="text" id="taskName" class="form-control" required></div><div class="row"><div class="col-6 mb-3"><label>Date</label><input type="date" id="taskDate" class="form-control"></div><div class="col-6 mb-3"><label>Priority</label><select id="taskPriority" class="form-select"><option value="High">High</option><option value="Medium" selected>Medium</option><option value="Low">Low</option></select></div></div><button type="submit" class="btn btn-wedding w-100">Save</button></form></div></div></div></div>
+
+<div class="modal fade" id="vendorModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5>Vendor</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><form id="vendorForm"><input type="hidden" id="vendorId"><div class="mb-3"><label>Name</label><input type="text" id="vendorName" class="form-control" required></div><div class="mb-3"><label>Service</label><input type="text" id="vendorService" class="form-control"></div><div class="mb-3"><label>Contact</label><input type="text" id="vendorContact" class="form-control"></div><button type="submit" class="btn btn-wedding w-100">Save</button></form></div></div></div></div>
+
+<div class="modal fade" id="timelineModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5>Event</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><form id="timelineForm"><input type="hidden" id="timelineId"><div class="mb-3"><label>Title</label><input type="text" id="timelineTitle" class="form-control" required></div><div class="row"><div class="col-6 mb-3"><label>Time</label><input type="time" id="timelineTime" class="form-control"></div><div class="col-6 mb-3"><label>Location</label><input type="text" id="timelineLoc" class="form-control"></div></div><button type="submit" class="btn btn-wedding w-100">Save</button></form></div></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+/** DATA & ENGINE **/
+let db = { guests: [], budget: [], liquor: [], tasks: [], vendors: [], timeline: [], weddingDate: "2026-12-31" };
+let currentGuestFilter = 'all';
+let countdownInterval;
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadData();
+    renderAll();
+    initCharts();
+    document.getElementById('currentDate').innerText = new Date().toLocaleDateString();
+    document.getElementById('weddingDate').value = db.weddingDate || "2026-12-31";
+    startCountdown();
+});
+
+function loadData() {
+    const saved = localStorage.getItem('weddingPlannerDB');
+    if (saved) {
+        db = JSON.parse(saved);
+        if (!db.weddingDate) db.weddingDate = "2026-12-31";
+    }
+}
+
+function saveData() {
+    localStorage.setItem('weddingPlannerDB', JSON.stringify(db));
+    updateDashboard();
+    startCountdown();
+}
+
+function updateWeddingDate() {
+    const newDate = document.getElementById('weddingDate').value;
+    db.weddingDate = newDate;
+    saveData();
+    startCountdown();
+}
+
+function startCountdown() {
+    if (countdownInterval) clearInterval(countdownInterval);
+    
+    countdownInterval = setInterval(() => {
+        const weddingDate = new Date(db.weddingDate);
+        const now = new Date();
+        const diff = weddingDate - now;
+        
+        if (diff <= 0) {
+            document.getElementById('days').innerText = '0';
+            document.getElementById('hours').innerText = '0';
+            document.getElementById('minutes').innerText = '0';
+            document.getElementById('seconds').innerText = '0';
+        } else {
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (86400000)) / (3600000));
+            const minutes = Math.floor((diff % 3600000) / 60000);
+            const seconds = Math.floor((diff % 60000) / 1000);
+            
+            document.getElementById('days').innerText = days;
+            document.getElementById('hours').innerText = hours;
+            document.getElementById('minutes').innerText = minutes;
+            document.getElementById('seconds').innerText = seconds;
+        }
+    }, 1000);
+}
+
+/** EXPORT & IMPORT FUNCTIONS **/
+function exportData() {
+    const dataStr = JSON.stringify(db, null, 2);
+    const dataBlob = new Blob([dataStr], {type: 'application/json'});
+    const url = URL.createObjectURL(dataBlob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `wedding_backup_${new Date().toISOString().split('T')[0]}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+    document.getElementById('lastBackupTime').innerText = new Date().toLocaleString();
+    alert('Data exported successfully!');
+}
+
+function importData() {
+    const fileInput = document.getElementById('importFile');
+    const file = fileInput.files[0];
+    
+    if (!file) {
+        alert('Please select a backup file first!');
+        return;
+    }
+    
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const importedData = JSON.parse(e.target.result);
+            db = importedData;
+            saveData();
+            renderAll();
+            updateCharts();
+            alert('Data restored successfully!');
+            location.reload(); // Refresh to show restored data
+        } catch (error) {
+            alert('Error reading file. Please make sure it\'s a valid JSON backup file.');
+        }
+    };
+    reader.readAsText(file);
+}
+
+function clearAllData() {
+    if (confirm('⚠️ WARNING: This will delete ALL wedding data! Are you absolutely sure?')) {
+        db = { guests: [], budget: [], liquor: [], tasks: [], vendors: [], timeline: [], weddingDate: "2026-12-31" };
+        saveData();
+        renderAll();
+        updateCharts();
+        alert('All data has been cleared. The page will now refresh.');
+        location.reload();
+    }
+}
+
+/** GUEST FUNCTIONS **/
+function prepareNewGuest() { 
+    document.getElementById('guestId').value = ''; 
+    document.getElementById('guestForm').reset();
+    document.getElementById('guestSide').value = 'Nirmal';
+}
+
+const guestForm = document.getElementById('guestForm');
+guestForm.onsubmit = (e) => {
+    e.preventDefault();
+    const id = document.getElementById('guestId').value;
+    const guest = {
+        id: id || Date.now(),
+        name: document.getElementById('guestName').value,
+        side: document.getElementById('guestSide').value,
+        group: document.getElementById('guestGroup').value,
+        phone: document.getElementById('guestPhone').value,
+        count: parseInt(document.getElementById('guestCount').value),
+        vip: document.getElementById('guestVIP').value,
+        confirmed: document.getElementById('guestConfirmed').checked,
+        liquorCount: parseInt(document.getElementById('guestLiquorCount').value) || 0
+    };
+    if (id) { const idx = db.guests.findIndex(g => g.id == id); db.guests[idx] = guest; }
+    else { db.guests.push(guest); }
+    saveData(); renderGuests();
+    bootstrap.Modal.getInstance(document.getElementById('guestModal')).hide();
+};
+
+function filterGuests(filter) {
+    currentGuestFilter = filter;
+    renderGuests();
+}
+
+function filterGuestList() {
+    renderGuests();
+}
+
+function renderGuests() {
+    const list = document.getElementById('guestList'); 
+    list.innerHTML = '';
+    const searchTerm = document.getElementById('guestSearch')?.value.toLowerCase() || '';
+    
+    let filtered = db.guests;
+    if (currentGuestFilter === 'confirmed') filtered = db.guests.filter(g => g.confirmed);
+    if (currentGuestFilter === 'pending') filtered = db.guests.filter(g => !g.confirmed);
+    if (currentGuestFilter === 'nirmal') filtered = db.guests.filter(g => g.side === 'Nirmal');
+    if (currentGuestFilter === 'ishanthika') filtered = db.guests.filter(g => g.side === 'Ishanthika');
+    
+    if (searchTerm) {
+        filtered = filtered.filter(g => g.name.toLowerCase().includes(searchTerm) || 
+                                       (g.group && g.group.toLowerCase().includes(searchTerm)));
+    }
+    
+    filtered.forEach(g => {
+        const row = document.createElement('tr');
+        if (g.vip === 'Yes') row.className = 'vip-row';
+        if (g.side === 'Nirmal') row.classList.add('guest-side-nirmal');
+        else row.classList.add('guest-side-ishanthika');
+        
+        row.innerHTML = `
+            <td><strong>${g.name}</strong> ${g.vip === 'Yes' ? '⭐' : ''}<br><small class="text-muted">${g.side}</small></td>
+            <td><span class="badge ${g.side === 'Nirmal' ? 'bg-primary' : 'bg-warning'}">${g.side}</span></td>
+            <td>${g.group || '-'}</td><td>${g.phone || '-'}</td>
+            <td><span class="badge ${g.confirmed?'bg-success':'bg-secondary'}">${g.confirmed?'Confirmed':'Pending'}</span></td>
+            <td>${g.count}</td>
+            <td>${g.liquorCount > 0 ? '🍺 '+g.liquorCount : '-'}</td>
+            <td><button class="btn btn-sm btn-outline-primary" onclick="editGuest(${g.id})">✎</button> 
+                   <button class="btn btn-sm btn-outline-danger" onclick="deleteItem('guests', ${g.id}, renderGuests)">🗑</button></td>
+        `;
+        list.appendChild(row);
+    });
+}
+
+function editGuest(id) {
+    const g = db.guests.find(x => x.id == id);
+    document.getElementById('guestId').value = g.id;
+    document.getElementById('guestName').value = g.name;
+    document.getElementById('guestSide').value = g.side || 'Nirmal';
+    document.getElementById('guestGroup').value = g.group;
+    document.getElementById('guestPhone').value = g.phone;
+    document.getElementById('guestCount').value = g.count;
+    document.getElementById('guestVIP').value = g.vip;
+    document.getElementById('guestConfirmed').checked = g.confirmed;
+    document.getElementById('guestLiquorCount').value = g.liquorCount || 0;
+    new bootstrap.Modal(document.getElementById('guestModal')).show();
+}
+
+/** BUDGET FUNCTIONS **/
+function prepareNewBudget() { document.getElementById('budgetId').value = ''; document.getElementById('budgetForm').reset(); }
+
+const budgetForm = document.getElementById('budgetForm');
+budgetForm.onsubmit = (e) => {
+    e.preventDefault();
+    const id = document.getElementById('budgetId').value;
+    const act = parseFloat(document.getElementById('budgetActual').value) || 0;
+    const paid = parseFloat(document.getElementById('budgetPaid').value) || 0;
+    const item = {
+        id: id || Date.now(),
+        category: document.getElementById('budgetCategory').value,
+        est: parseFloat(document.getElementById('budgetEst').value) || 0,
+        act: act, paid: paid, balance: act - paid,
+        status: (act - paid) <= 0 ? 'Paid' : 'Pending'
+    };
+    if (id) { const idx = db.budget.findIndex(b => b.id == id); db.budget[idx] = item; }
+    else { db.budget.push(item); }
+    saveData(); renderBudget(); updateCharts();
+    bootstrap.Modal.getInstance(document.getElementById('budgetModal')).hide();
+};
+
+function renderBudget() {
+    const list = document.getElementById('budgetList'); 
+    list.innerHTML = '';
+    db.budget.forEach(b => {
+        list.innerHTML += `<tr><td>${b.category}</td><td>${b.est}</td><td>${b.act}</td><td>${b.paid}</td><td class="text-danger">${b.balance}</td><td>${b.status}</td><td><button class="btn btn-sm btn-outline-primary" onclick="editBudget(${b.id})">✎</button> <button class="btn btn-sm btn-outline-danger" onclick="deleteItem('budget', ${b.id}, renderBudget)">🗑</button></td></tr>`;
+    });
+}
+
+function editBudget(id) {
+    const b = db.budget.find(x => x.id == id);
+    document.getElementById('budgetId').value = b.id;
+    document.getElementById('budgetCategory').value = b.category;
+    document.getElementById('budgetEst').value = b.est;
+    document.getElementById('budgetActual').value = b.act;
+    document.getElementById('budgetPaid').value = b.paid;
+    new bootstrap.Modal(document.getElementById('budgetModal')).show();
+}
+
+/** LIQUOR, TASKS, VENDORS, TIMELINE **/
+function prepareNewLiquor() { document.getElementById('liquorId').value = ''; document.getElementById('liquorForm').reset(); }
+function prepareNewTask() { document.getElementById('taskId').value = ''; document.getElementById('taskForm').reset(); }
+function prepareNewVendor() { document.getElementById('vendorId').value = ''; document.getElementById('vendorForm').reset(); }
+function prepareNewTimeline() { document.getElementById('timelineId').value = ''; document.getElementById('timelineForm').reset(); }
+
+document.getElementById('liquorForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = document.getElementById('liquorId').value;
+    const item = { id: id || Date.now(), name: document.getElementById('liquorName').value, qty: parseInt(document.getElementById('liquorQty').value) };
+    if (id) { const idx = db.liquor.findIndex(l => l.id == id); db.liquor[idx] = item; }
+    else { db.liquor.push(item); }
+    saveData(); renderLiquor();
+    bootstrap.Modal.getInstance(document.getElementById('liquorModal')).hide();
+});
+
+document.getElementById('taskForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = document.getElementById('taskId').value;
+    const item = { id: id || Date.now(), name: document.getElementById('taskName').value, date: document.getElementById('taskDate').value, priority: document.getElementById('taskPriority').value };
+    if (id) { const idx = db.tasks.findIndex(t => t.id == id); db.tasks[idx] = item; }
+    else { db.tasks.push(item); }
+    saveData(); renderTasks();
+    bootstrap.Modal.getInstance(document.getElementById('taskModal')).hide();
+});
+
+document.getElementById('vendorForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = document.getElementById('vendorId').value;
+    const item = { id: id || Date.now(), name: document.getElementById('vendorName').value, service: document.getElementById('vendorService').value, contact: document.getElementById('vendorContact').value };
+    if (id) { const idx = db.vendors.findIndex(v => v.id == id); db.vendors[idx] = item; }
+    else { db.vendors.push(item); }
+    saveData(); renderVendors();
+    bootstrap.Modal.getInstance(document.getElementById('vendorModal')).hide();
+});
+
+document.getElementById('timelineForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = document.getElementById('timelineId').value;
+    const item = { id: id || Date.now(), title: document.getElementById('timelineTitle').value, time: document.getElementById('timelineTime').value, location: document.getElementById('timelineLoc').value };
+    if (id) { const idx = db.timeline.findIndex(t => t.id == id); db.timeline[idx] = item; }
+    else { db.timeline.push(item); }
+    saveData(); renderTimeline();
+    bootstrap.Modal.getInstance(document.getElementById('timelineModal')).hide();
+});
+
+function renderLiquor() {
+    const container = document.getElementById('liquorList');
+    if (!container) return;
+    container.innerHTML = '';
+    db.liquor.forEach(l => {
+        container.innerHTML += `<div class="col-md-3 mb-3"><div class="card"><div class="card-body"><h6>${l.name}</h6><p>Qty: ${l.qty}</p><button class="btn btn-sm btn-outline-primary" onclick="editLiquor(${l.id})">Edit</button> <button class="btn btn-sm btn-outline-danger" onclick="deleteItem('liquor', ${l.id}, renderLiquor)">Delete</button></div></div></div>`;
+    });
+}
+
+function renderTasks() {
+    const container = document.getElementById('taskList');
+    if (!container) return;
+    container.innerHTML = '';
+    db.tasks.forEach(t => {
+        container.innerHTML += `<div class="list-group-item"><div class="d-flex justify-content-between"><div><strong>${t.name}</strong><br><small>Due: ${t.date || 'No date'} | Priority: ${t.priority}</small></div><div><button class="btn btn-sm btn-outline-primary" onclick="editTask(${t.id})">Edit</button> <button class="btn btn-sm btn-outline-danger" onclick="deleteItem('tasks', ${t.id}, renderTasks)">Delete</button></div></div></div>`;
+    });
+}
+
+function renderVendors() {
+    const container = document.getElementById('vendorList');
+    if (!container) return;
+    container.innerHTML = '';
+    db.vendors.forEach(v => {
+        container.innerHTML += `<div class="col-md-4 mb-3"><div class="card"><div class="card-body"><h6>${v.name}</h6><p>${v.service}<br>${v.contact}</p><button class="btn btn-sm btn-outline-primary" onclick="editVendor(${v.id})">Edit</button> <button class="btn btn-sm btn-outline-danger" onclick="deleteItem('vendors', ${v.id}, renderVendors)">Delete</button></div></div></div>`;
+    });
+}
+
+function renderTimeline() {
+    const container = document.getElementById('timelineList');
+    if (!container) return;
+    container.innerHTML = '';
+    db.timeline.forEach(t => {
+        container.innerHTML += `<div class="timeline-item"><h5>${t.title}</h5><p>⏰ ${t.time || 'TBD'} | 📍 ${t.location || 'TBD'}</p><button class="btn btn-sm btn-outline-primary" onclick="editTimeline(${t.id})">Edit</button> <button class="btn btn-sm btn-outline-danger" onclick="deleteItem('timeline', ${t.id}, renderTimeline)">Delete</button></div>`;
+    });
+}
+
+function editLiquor(id) { const item = db.liquor.find(x => x.id == id); document.getElementById('liquorId').value = item.id; document.getElementById('liquorName').value = item.name; document.getElementById('liquorQty').value = item.qty; new bootstrap.Modal(document.getElementById('liquorModal')).show(); }
+function editTask(id) { const item = db.tasks.find(x => x.id == id); document.getElementById('taskId').value = item.id; document.getElementById('taskName').value = item.name; document.getElementById('taskDate').value = item.date; document.getElementById('taskPriority').value = item.priority; new bootstrap.Modal(document.getElementById('taskModal')).show(); }
+function editVendor(id) { const item = db.vendors.find(x => x.id == id); document.getElementById('vendorId').value = item.id; document.getElementById('vendorName').value = item.name; document.getElementById('vendorService').value = item.service; document.getElementById('vendorContact').value = item.contact; new bootstrap.Modal(document.getElementById('vendorModal')).show(); }
+function editTimeline(id) { const item = db.timeline.find(x => x.id == id); document.getElementById('timelineId').value = item.id; document.getElementById('timelineTitle').value = item.title; document.getElementById('timelineTime').value = item.time; document.getElementById('timelineLoc').value = item.location; new bootstrap.Modal(document.getElementById('timelineModal')).show(); }
+
+function deleteItem(module, id, callback) { 
+    if(confirm('Delete this item?')) { 
+        db[module] = db[module].filter(x => x.id != id); 
+        saveData(); 
+        if(callback) callback(); 
+        updateDashboard();
+    } 
+}
+
+function updateDashboard() {
+    const totalG = db.guests.reduce((sum, g) => sum + g.count, 0);
+    const confirmedG = db.guests.filter(g => g.confirmed).reduce((sum, g) => sum + g.count, 0);
+    const nirmalGuests = db.guests.filter(g => g.side === 'Nirmal').reduce((sum, g) => sum + g.count, 0);
+    const ishanthikaGuests = db.guests.filter(g => g.side === 'Ishanthika').reduce((sum, g) => sum + g.count, 0);
+    const nirmalLiquor = db.guests.filter(g => g.side === 'Nirmal').reduce((sum, g) => sum + (g.liquorCount || 0), 0);
+    const ishanthikaLiquor = db.guests.filter(g => g.side === 'Ishanthika').reduce((sum, g) => sum + (g.liquorCount || 0), 0);
+    const totalLiquorItems = db.liquor.reduce((sum, l) => sum + l.qty, 0);
+    const totalAct = db.budget.reduce((sum, b) => sum + b.act, 0);
+    const totalPaid = db.budget.reduce((sum, b) => sum + b.paid, 0);
+    
+    document.getElementById('dash-total-guests').innerText = totalG;
+    document.getElementById('dash-confirmed-guests').innerText = confirmedG;
+    document.getElementById('dash-nirmal-guests').innerText = nirmalGuests;
+    document.getElementById('dash-ishanthika-guests').innerText = ishanthikaGuests;
+    document.getElementById('dash-nirmal-liquor').innerText = nirmalLiquor;
+    document.getElementById('dash-ishanthika-liquor').innerText = ishanthikaLiquor;
+    document.getElementById('dash-total-liquor').innerText = totalLiquorItems;
+    document.getElementById('dash-total-budget').innerText = totalAct.toLocaleString();
+    document.getElementById('dash-total-paid').innerText = totalPaid.toLocaleString();
+    document.getElementById('dash-total-balance').innerText = (totalAct - totalPaid).toLocaleString();
+}
+
+function renderAll() { 
+    renderGuests(); 
+    renderBudget(); 
+    renderLiquor();
+    renderTasks();
+    renderVendors();
+    renderTimeline();
+    updateDashboard(); 
+}
+
+let pieChart, barChart;
+function initCharts() {
+    const ctxP = document.getElementById('budgetPieChart');
+    const ctxB = document.getElementById('budgetBarChart');
+    pieChart = new Chart(ctxP, { type: 'doughnut', data: { labels: [], datasets: [{ data: [], backgroundColor: ['#D4AF37','#FFC0CB','#40E0D0','#778899'] }] } });
+    barChart = new Chart(ctxB, { type: 'bar', data: { labels: ['Cost', 'Paid', 'Bal'], datasets: [{ data: [0,0,0], backgroundColor: ['#D4AF37','#28a745','#dc3545'] }] } });
+    updateCharts();
+}
+
+function updateCharts() {
+    if (!pieChart) return;
+    pieChart.data.labels = db.budget.map(b => b.category);
+    pieChart.data.datasets[0].data = db.budget.map(b => b.act);
+    pieChart.update();
+    const act = db.budget.reduce((s,b)=>s+b.act, 0);
+    const paid = db.budget.reduce((s,b)=>s+b.paid, 0);
+    barChart.data.datasets[0].data = [act, paid, act-paid];
+    barChart.update();
+}
+</script>
+</body>
+</html>
